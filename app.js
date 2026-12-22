@@ -4,7 +4,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const num=s=>parseFloat(String(s).replace(',','.'));
 const fmt=(n,d=2)=>n.toLocaleString(LOC,{minimumFractionDigits:d,maximumFractionDigits:d});
 const P=Object.fromEntries(D.products.map(p=>[p.id,p])), S=Object.fromEntries(D.services.map(s=>[s.id,s])), N=Object.fromEntries(D.posts.map(p=>[p.id,p]));
-const cover={'p-round':'img/_Viber_2021-03-08_14-25-19-5f852.webp','p-square':'img/INOX--768x1024-8c13f.webp','p-rect':'img/--768x1024-03de3.webp','p-spiral':'img/INOX--1024x768-67bfd.webp','p-perforated':'img/INOX--768x1024-bfa54.webp','p-sheets':'img/hollowSheetsFront_Round-160x160-067a3.webp','p-strips':'img/stainlessSteelRoll-e33e6.webp','p-staples':'img/staplesImage-7df70.webp'};
+const cover={'p-round':'img/products/round-cover.webp','p-square':'img/INOX--768x1024-8c13f.webp','p-rect':'img/products/rect-1.webp','p-spiral':'img/INOX--1024x768-67bfd.webp','p-perforated':'img/INOX--768x1024-bfa54.webp','p-sheets':'img/hollowSheetsFront_Round-160x160-067a3.webp','p-strips':'img/stainlessSteelRoll-e33e6.webp','p-staples':'img/staplesImage-7df70.webp'};
 const iconOnly=new Set(['p-sheets','p-strips']);
 const svcImg={'s-leveling':'img/straightening_1-46c26.webp','s-slitting':'img/straightening_3-d75c2.webp','s-mirror':'img/companyProfile_2-b6dcf.webp','s-satin':'img/straightening_2-b93cb.webp'};
 const blocksHTML=bl=>bl.map(b=>b.t==='h'?`<h3>${esc(b.x)}</h3>`:b.t==='p'?`<p>${esc(b.x)}</p>`:b.t==='ul'?`<ul>${b.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:'').join('');
@@ -70,9 +70,9 @@ const pdfN=k=>(D.pdf&&D.pdf[k])||0;
 const pvHTML=()=>`<div class="pvbar"><div class="seg" id="pvdoc">${PDFS.map((p,i)=>`<button class="${i?'':'on'}" data-k="${p.k}">${esc(p.t)}</button>`).join('')}</div><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="cnt" id="pvc"></span><a class="btn ghost" id="pvdl" href="${PDFS[0].u}" target="_blank" rel="noopener" style="color:#fff">Λήψη PDF</a></div></div>
 <div class="pv"><div class="page"><button class="nav l" id="pvp" aria-label="Προηγούμενη σελίδα">‹</button><img id="pvi" alt="Σελίδα καταλόγου"><button class="nav r" id="pvn" aria-label="Επόμενη σελίδα">›</button></div><div class="thumbs" id="pvt"></div></div>`;
 const CON=[
- {k:'feed',t:'Ταΐστρες ζώων',c:'Κτηνοτροφία',d:'Ταΐστρες από ανοξείδωτο χάλυβα, κατά παραγγελία.',img:'img/stock/EhTWHcMHVTI.webp',cr:['snap wander','https://unsplash.com/photos/metal-cattle-stalls-in-open-barn-EhTWHcMHVTI']},
- {k:'tank',t:'Δεξαμενές',c:'Αποθήκευση',d:'Μεγάλες δεξαμενές από ανοξείδωτο χάλυβα, κατά παραγγελία.',img:'img/stock/sVothhm7iRI.webp',cr:['Daniel Vogel','https://unsplash.com/photos/gray-metal-tank-container-hallway-sVothhm7iRI']},
- {k:'custom',t:'Ειδικές κατασκευές',c:'Κατά παραγγελία',d:'Μεγάλες κατασκευές από ανοξείδωτο, σύμφωνα με το σχέδιο του πελάτη.',img:'img/stock/TtOdr8tYtUU.webp',cr:['Filipa Saldanha','https://unsplash.com/photos/welder-welding-frame-TtOdr8tYtUU']}];
+ {k:'feed',t:'Ταΐστρες ζώων',c:'Κτηνοτροφία',d:'Ταΐστρες από ανοξείδωτο χάλυβα, κατά παραγγελία.',img:'img/stock/EhTWHcMHVTI.webp'},
+ {k:'tank',t:'Δεξαμενές',c:'Αποθήκευση',d:'Μεγάλες δεξαμενές από ανοξείδωτο χάλυβα, κατά παραγγελία.',img:'img/stock/sVothhm7iRI.webp'},
+ {k:'custom',t:'Ειδικές κατασκευές',c:'Κατά παραγγελία',d:'Μεγάλες κατασκευές από ανοξείδωτο, σύμφωνα με το σχέδιο του πελάτη.',img:'img/stock/TtOdr8tYtUU.webp'}];
 const WHY=[
  ['Αντοχή στη διάβρωση','Το χρώμιο (τουλάχιστον 10,5%) σχηματίζει λεπτή μεμβράνη οξειδίου που, υπό τις σωστές συνθήκες, αυτοεπισκευάζεται.','cst.gr, Περί Χάλυβα'],
  ['Υγιεινή και καθαρισμός','Η ευκολία καθαρισμού τον κάνει πρώτη επιλογή όπου η υγιεινή είναι κρίσιμη: νοσοκομεία, κουζίνες, μονάδες τροφίμων και φαρμάκων.','ASSDA'],
@@ -82,8 +82,7 @@ const WHY=[
  ['Θερμοκρασία και φωτιά','Αντέχει σε υψηλές θερμοκρασίες και στη φωτιά καλύτερα από τον κοινό χάλυβα. Ορισμένες ποιότητες μένουν ανθεκτικές και σε πολύ χαμηλές θερμοκρασίες.','cst.gr, ASSDA'],
  ['Κατεργασία','Κόβεται, συγκολλάται και διαμορφώνεται αποδοτικά, άρα μπορεί να γίνει ακριβώς η κατασκευή που χρειάζεστε.','ASSDA']];
 const SRC='<a href="https://worldstainless.org/sustainability/environment/recycling/" target="_blank" rel="noopener">worldstainless (ISSF), Recycling</a> · <a href="https://www.assda.asn.au/benefits-of-stainless-steel" target="_blank" rel="noopener">ASSDA, Benefits of stainless steel</a> · cst.gr';
-const credit=c=>`<small class="cred">Ενδεικτική φωτογραφία: <a href="${c[1]}" target="_blank" rel="noopener">${esc(c[0])} / Unsplash</a></small>`;
-const conCard=x=>`<div class="pcard rv spot"><div class="ph"><img src="${x.img}" alt="${esc(x.t)} (ενδεικτική φωτογραφία)" loading="lazy"></div><div class="tx"><small>${esc(x.c)}</small><h3><a class="stretch" href="#constructions">${esc(x.t)}</a></h3><p>${esc(x.d)}</p>${credit(x.cr)}</div></div>`;
+const conCard=x=>`<div class="pcard rv spot"><div class="ph"><img src="${x.img}" alt="${esc(x.t)} (ενδεικτική φωτογραφία)" loading="lazy"></div><div class="tx"><small>${esc(x.c)}</small><h3><a class="stretch" href="#constructions">${esc(x.t)}</a></h3><p>${esc(x.d)}</p></div></div>`;
 let pending=null, prefill='';
 
 /* pages */
@@ -255,11 +254,11 @@ const contact=()=>phead('Επικοινωνία','Στείλτε μας το ε�
 
 const constructions=()=>`<section class="phead"><div class="bgimg" style="background-image:url('img/stock/tRrIXmtOmL4.webp');opacity:.4"></div><div class="wrap"><div class="crumb"><a href="#home">Αρχική</a><span>/</span><span>Κατασκευές</span></div><h1>Κατασκευές από ανοξείδωτο χάλυβα</h1><p>Ταΐστρες ζώων, μεγάλες δεξαμενές και ειδικές κατασκευές, κατά παραγγελία.</p></div></section>
 <section class="band"><div class="wrap"><div class="head"><div><div class="lbl">Τι κατασκευάζουμε</div><h2>Από το σχέδιο στο τελικό κομμάτι</h2></div><a class="btn" href="#contact" id="conq">Ζητήστε προσφορά</a></div><div class="grid">${CON.map(conCard).join('')}</div>
-<p class="src">Οι φωτογραφίες είναι ενδεικτικές από το Unsplash και δεν δείχνουν έργα της CST. Θα αντικατασταθούν με δικές σας.</p></div></section>
+<p class="src">Οι φωτογραφίες είναι ενδεικτικές.</p></div></section>
 <section class="band alt"><div class="wrap"><div class="head"><div><div class="lbl">Γιατί ανοξείδωτο</div><h2>Φτιαγμένο για να αντέχει</h2></div></div>
 <div class="qgrid">${WHY.map(w=>`<div class="qcard rv spot"><b style="font-size:21px;font-weight:600">${esc(w[0])}</b><p>${esc(w[1])}</p><small class="cred" style="margin-top:10px">Πηγή: ${esc(w[2])}</small></div>`).join('')}</div>
 <p class="src">Πηγές: ${SRC}</p></div></section>
-<section class="band dark" style="position:relative;overflow:hidden"><div class="bgimg" style="position:absolute;inset:0;background:url('img/stock/enPxH6uqABg.webp') center/cover;opacity:.25"></div><div class="wrap" style="position:relative"><div class="lbl">Αίτημα κατασκευής</div><h2 style="color:#fff;max-width:20ch">Έχετε σχέδιο ή διαστάσεις; Στείλτε μας τι χρειάζεστε.</h2><p style="margin-top:24px"><a class="btn" href="#contact" id="conq2">Αίτημα κατασκευής</a></p>${credit(['Cemrecan Yurtman','https://unsplash.com/photos/welder-working-on-a-piece-of-metal-in-a-factory-enPxH6uqABg'])}</div></section>`;
+<section class="band dark" style="position:relative;overflow:hidden"><div class="bgimg" style="position:absolute;inset:0;background:url('img/stock/enPxH6uqABg.webp') center/cover;opacity:.25"></div><div class="wrap" style="position:relative"><div class="lbl">Αίτημα κατασκευής</div><h2 style="color:#fff;max-width:20ch">Έχετε σχέδιο ή διαστάσεις; Στείλτε μας τι χρειάζεστε.</h2><p style="margin-top:24px"><a class="btn" href="#contact" id="conq2">Αίτημα κατασκευής</a></p></div></section>`;
 const R={home,company,products,services,steel,news,terms,contact,catalog,constructions};
 let lastProd='';
 function route(){
