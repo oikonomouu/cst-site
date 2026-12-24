@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<title>3D Ninja</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:search" content="Prototype online shop for 3D prints, in Greek and English. Visitors browse printable models in live 3D, change colour, size and material, upload their own STL, 3MF, OBJ or STEP file, put a name on keychains, card holders and pencil cups, turn a link or Wi-Fi into a printable QR stand, or ask for a custom design, then go through a demo checkout. Black and electric green.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="3D εκτυπώσεις κατά παραγγελία: έτοιμα σχέδια, δικό σου αρχείο ή σχέδιο από την αρχή.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;900&family=Sofia+Sans:wght@400;600;800&family=Comfortaa:wght@700&family=Mynerve&family=Alegreya:wght@800&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#catalog" data-t="skip">Πήγαινε στον κατάλογο</a>
+<header>
+  <a class="logo" href="#top" translate="no">3D Ninja</a>
+  <nav aria-label="Μενού">
+    <a href="#catalog" data-t="nav1">Κατάλογος</a><a href="#gifts" data-t="nav6">Δώρα</a><a href="#make" data-t="nav3">Με το όνομά σου</a><a href="#upload" data-t="nav2">Το αρχείο σου</a><a href="#design" data-t="nav4">Σχέδιο από εμάς</a><a href="#materials" data-t="nav5">Υλικά</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Γλώσσα / Language"><button data-lang="el" aria-pressed="true" aria-label="Ελληνικά">ΕΛ</button><button data-lang="en" aria-pressed="false" aria-label="English">EN</button></div>
+  <button class="cartbtn" id="open-cart"><span data-t="cart">Καλάθι</span> <b id="cart-n">0</b></button>
+</header>
+
+<main id="top">
+<section class="hero green">
+  <div class="copy">
+    <h1 data-t="h1">3D εκτυπώσεις κατά παραγγελία</h1>
+    <p data-t="lead">Διάλεξε κάτι από τον κατάλογο, στείλε το δικό σου αρχείο ή πες μας τι χρειάζεσαι και το σχεδιάζουμε εμείς.</p>
+    <p class="row"><a class="btn dark" href="#catalog" data-t="cta1">Δες τα σχέδια</a><a class="btn line" href="#make" data-t="cta2">Βάλε το όνομά σου</a></p>
+  </div>
+  <div class="stage">
+    <canvas id="hero" tabindex="0" role="img" aria-label="Τρισδιάστατη προτομή ninja. Σύρε ή πάτα τα βελάκια για να τη γυρίσεις."></canvas>
+    <div class="scrub"><label for="layer"><span data-t="layer">Δες πώς χτίζεται</span><output id="layer-o"></output></label><input type="range" id="layer" min="2" max="1000" value="1000"></div>
+  </div>
+</section>
+
+<section id="catalog">
+  <div class="head"><h2 data-t="cat-h">Κατάλογος</h2>
+    <p data-t="cat-p">Πάτησε ένα σχέδιο για να το γυρίσεις σε 3D και να διαλέξεις μέγεθος, υλικό και χρώμα. Οι εικόνες είναι φωτορεαλιστικές απεικονίσεις και οι τιμές δείγμα.</p></div>
+  <div class="tools">
+    <div class="chips" id="cats" role="group" aria-label="Κατηγορίες"></div>
+    <div class="paint"><span id="paint-l" data-t="paint">Δες τα όλα σε</span><div class="sw" id="paint" role="group" aria-labelledby="paint-l"></div></div>
+  </div>
+  <p class="catline" id="catline" aria-live="polite"></p>
+  <div id="grid"></div>
+</section>
+
+<section id="gifts">
+  <div class="head"><h2 data-t="gf-h">Βρες το δώρο</h2><p data-t="gf-p">Διάλεξε για ποιον είναι ή για ποια στιγμή.</p></div>
+  <div class="gf"><div><span class="lab" id="gf-wl"></span><div class="chips" id="gf-who" role="group" aria-labelledby="gf-wl"></div></div><div><span class="lab" id="gf-ol"></span><div class="chips" id="gf-when" role="group" aria-labelledby="gf-ol"></div></div></div>
+  <div class="gifts" id="gf-out" aria-live="polite"></div>
+</section>
+
+<section id="make">
+  <div class="head"><h2 data-t="mk-h">Βάλε όνομα ή QR</h2><p data-t="mk-p">Διάλεξε αντικείμενο, γράψε και δες το να φτιάχνεται εκείνη τη στιγμή.</p></div>
+  <div class="chips big" id="mk-kind" role="group" aria-label="Αντικείμενο"></div>
+  <div class="two flip">
+    <div class="bed plain"><canvas id="mkv" tabindex="0" role="img" aria-label="Το αντικείμενό σου σε 3D"></canvas><p id="mk-empty" hidden></p></div>
+    <form id="mkform" novalidate>
+      <fieldset><legend data-t="mk-s">Σχέδιο</legend><div class="chips" id="mk-style"></div><p class="hint" id="mk-hint"></p></fieldset>
+      <div id="mk-qr" class="sub">
+        <div class="chips" id="mk-type" role="group" aria-label="Τύπος QR"></div>
+        <div class="f" data-for="link"><label for="mk-url" data-t="mk-url">Το link σου</label><input id="mk-url" name="url" inputmode="url" autocomplete="off" spellcheck="false" maxlength="300" placeholder="menu.to-kafe-mou.gr…"></div>
+        <div class="f" data-for="wifi"><label for="mk-ssid" data-t="mk-ssid">Όνομα δικτύου</label><input id="mk-ssid" autocomplete="off" spellcheck="false" maxlength="32"></div>
+        <div class="f" data-for="wifi"><label for="mk-pass" data-t="mk-pass">Κωδικός για πελάτες</label><input id="mk-pass" autocomplete="off" spellcheck="false" maxlength="63"></div>
+      </div>
+      <div class="f" id="mk-wordbox"><label for="mk-word" id="mk-wordl"></label><input id="mk-word" name="word" maxlength="18" autocomplete="off" spellcheck="false"><div class="chips" id="mk-pre"></div></div>
+      <div class="f" id="mk-l2box"><label for="mk-l2" id="mk-l2l"></label><input id="mk-l2" maxlength="12" autocomplete="off" spellcheck="false"></div>
+      <div class="cols" id="mk-look"><fieldset><legend data-t="mk-f">Γράμματα</legend><div class="chips" id="mk-font"></div></fieldset><fieldset><legend data-t="mk-i">Σύμβολο</legend><div class="chips" id="mk-icon"></div></fieldset></div>
+      <div class="cols" id="mk-cols"><div><span class="lab" id="nc1" data-t="mk-c1">Χρώμα σχεδίου</span><div class="sw" id="nsw1" role="group" aria-labelledby="nc1"></div></div><div><span class="lab" id="nc2" data-t="mk-c2">Χρώμα βάσης</span><div class="sw" id="nsw2" role="group" aria-labelledby="nc2"></div></div></div>
+      <div id="mk-warn" class="warn" role="status" hidden></div>
+      <div class="f qn"><label for="mk-n" data-t="mk-n">Τεμάχια</label><input id="mk-n" type="number" inputmode="numeric" min="1" max="500" value="1"><p class="hint" id="mk-tier"></p></div>
+      <p class="buy"><strong id="nm-price"></strong><span id="nm-dim"></span><button class="btn go" data-t="add">Βάλε στο καλάθι</button></p>
+    </form>
+  </div>
+</section>
+
+<section id="upload" class="green">
+  <div class="two">
+    <div>
+      <h2 data-t="up-h">Έχεις δικό σου αρχείο; Στείλ’ το.</h2>
+      <p data-t="up-p">Δεχόμαστε STL, 3MF, OBJ και STEP. Τα τρία πρώτα τα βλέπεις αμέσως σε 3D, με διαστάσεις και εκτίμηση υλικού. Το STEP το ανοίγουμε εμείς.</p>
+      <div class="drop" id="drop"><input type="file" id="file" accept=".stl,.3mf,.obj,.step,.stp"><label for="file" class="btn dark" data-t="up-b">Διάλεξε αρχείο</label><button class="btn line" id="sample" data-t="up-s">Δοκίμασε με δείγμα</button></div>
+      <p class="small" data-t="up-n">Στο πρωτότυπο το αρχείο δεν φεύγει από τη συσκευή σου.</p>
+      <div id="up-info" hidden aria-live="polite"></div>
+    </div>
+    <div class="bed"><canvas id="upv" tabindex="0" role="img" aria-label="Προβολή του αρχείου σου"></canvas><p id="bed-t" data-t="bed">Άφησε εδώ το αρχείο σου</p></div>
+  </div>
+</section>
+
+<section id="design">
+  <div class="head"><h2 data-t="ds-h">Δεν έχεις σχέδιο; Το φτιάχνουμε εμείς.</h2>
+  <p data-t="ds-p">Σπασμένο εξάρτημα, βάση στα μέτρα σου, λογότυπο σε 3D. Μας το περιγράφεις και παίρνεις μοντέλο για έγκριση πριν τυπωθεί οτιδήποτε.</p></div>
+  <div class="proc" id="proc">
+    <div class="pin"><canvas id="procv" tabindex="0" role="img" aria-label="Ένα στήριγμα ραφιού περνά από το πλέγμα στην τελική εκτύπωση"></canvas></div>
+    <ol id="steps">
+      <li><h3 data-t="s1">Μας λες τι χρειάζεσαι</h3><p data-t="s1p">Λίγα λόγια, δύο τρεις διαστάσεις και, αν έχεις, μια φωτογραφία με χάρακα δίπλα.</p></li>
+      <li><h3 data-t="s2">Φτιάχνουμε το ψηφιακό μοντέλο</h3><p data-t="s2p">Το βλέπεις σε 3D, το γυρίζεις και ζητάς αλλαγές.</p></li>
+      <li><h3 data-t="s3">Εγκρίνεις και τυπώνεται</h3><p data-t="s3p">Στρώση στρώση, στο υλικό που ταιριάζει στη χρήση του.</p></li>
+      <li><h3 data-t="s4">Παραλαμβάνεις το αντικείμενο</h3><p data-t="s4p">Κρατάμε το σχέδιο, ώστε να το ξαναπαραγγείλεις εύκολα.</p></li>
+    </ol>
+  </div>
+  <form id="brief" class="brief" novalidate>
+    <h3 data-t="bf-h">Περίγραψε την ιδέα σου</h3>
+    <div class="f wide"><label for="b-what" data-t="bf-1">Τι θέλεις να φτιάξουμε;</label><textarea id="b-what" name="what" rows="4" data-ph="bf-ph" placeholder="Π.χ. βάση τοίχου για router, με χώρο για δύο καλώδια…"></textarea><p class="err" id="b-what-e" role="alert"></p>
+      <div class="chips" id="ideas"></div></div>
+    <div class="f"><label for="b-size" data-t="bf-2">Διαστάσεις, αν τις ξέρεις</label><input id="b-size" name="size" autocomplete="off" placeholder="120 × 80 × 40 mm…"></div>
+    <div class="f"><label for="b-use" data-t="bf-3">Πού θα χρησιμοποιηθεί;</label><select id="b-use" name="use"><option value="in" data-t="u1">Μέσα στο σπίτι</option><option value="hot" data-t="u2">Κοντά σε ζέστη ή στο αυτοκίνητο</option><option value="out" data-t="u3">Έξω, σε ήλιο και βροχή</option><option value="flex" data-t="u4">Πρέπει να λυγίζει</option></select></div>
+    <div class="f"><label for="b-photo" data-t="bf-4">Φωτογραφία ή σκίτσο</label><input type="file" id="b-photo" accept="image/*"></div>
+    <div class="f end"><button class="btn go" data-t="bf-b">Βάλε το αίτημα στο καλάθι</button></div>
+  </form>
+</section>
+
+<section id="materials" class="green">
+  <div class="head"><h2 data-t="mt-h">Διάλεξε υλικό με βάση το πού θα μπει</h2></div>
+  <div class="chips big" id="needs" role="group" aria-label="Χρήση"></div>
+  <div class="mats" id="mats" aria-live="polite"></div>
+  <p class="small"><span data-t="mt-s">Οι θερμοκρασίες είναι από τον οδηγό υλικών της Prusa και αλλάζουν λίγο ανά κατασκευαστή:</span> <a href="https://help.prusa3d.com/article/pla_2062">PLA</a>, <a href="https://help.prusa3d.com/article/petg_2059">PETG</a>, <a href="https://help.prusa3d.com/article/asa_1809">ASA</a>, <a href="https://help.prusa3d.com/article/flexible-materials_2057">TPU</a>. <span data-t="mt-m">Για ABS, PC ή νάιλον με ίνες άνθρακα, ρώτησέ μας.</span></p>
+</section>
+
+<section id="faq">
+  <h2 data-t="fq-h">Πριν παραγγείλεις</h2>
+  <div class="qs">
+  <details open><summary data-t="q1">Θα φαίνονται γραμμές πάνω στο αντικείμενο;</summary><p data-t="a1">Ναι, αν κοιτάξεις από κοντά. Κάθε κομμάτι χτίζεται από λεπτές στρώσεις πλαστικού. Στις καμπύλες φαίνονται περισσότερο, στις κάθετες πλευρές λιγότερο.</p></details>
+  <details><summary data-t="q2">Πόσα χρώματα μπορεί να έχει ένα κομμάτι;</summary><p data-t="a2">Έως επτά σε μία εκτύπωση. Στον κατάλογο βλέπεις ένα ή δύο. Για περισσότερα, γράψ’ το στο αίτημά σου.</p></details>
+  <details><summary data-t="q3">Πόσο μεγάλο μπορεί να είναι;</summary><p data-t="a3">Έως περίπου 30 × 32 × 32 cm σε ένα κομμάτι. Τα μεγαλύτερα τυπώνονται σε μέρη που ενώνονται.</p></details>
+  <details><summary data-t="q4">Μπορώ να επιστρέψω κάτι που φτιάχτηκε για μένα;</summary><p data-t="a4">Στην ΕΕ, το δικαίωμα υπαναχώρησης 14 ημερών δεν καλύπτει προϊόντα που φτιάχτηκαν με τις προδιαγραφές σου ή είναι προσωποποιημένα (Οδηγία 2011/83/ΕΕ, άρθρο 16γ). Αν το κομμάτι έρθει ελαττωματικό, η νόμιμη εγγύηση ισχύει κανονικά.</p></details>
+  <details><summary data-t="q5">Τυπώνετε οποιοδήποτε αρχείο;</summary><p data-t="a5">Όχι όπλα ή εξαρτήματά τους, και όχι σχέδια που δεν έχεις δικαίωμα να χρησιμοποιήσεις, όπως ήρωες ταινιών και παιχνιδιών χωρίς άδεια.</p></details>
+  <details><summary data-t="q6">Είναι ασφαλή για φαγητό;</summary><p data-t="a6">Για παρατεταμένη επαφή με φαγητό δεν τα προτείνουμε, γιατί οι στρώσεις κρατούν υπολείμματα. Τα κουπ πατ είναι για σύντομη χρήση και πλύσιμο στο χέρι.</p></details>
+  </div>
+</section>
+</main>
+<footer class="green">
+  <p class="logo xl" translate="no">3D Ninja</p>
+  <p data-t="ft">Πρωτότυπο. Δεν γίνονται πραγματικές παραγγελίες ή χρεώσεις. Στοιχεία επιχείρησης, όροι και τρόποι αποστολής θα μπουν πριν ανοίξει το κατάστημα.</p>
+</footer>
+
+<dialog id="prod" aria-labelledby="p-name"><button class="x" data-close aria-label="Κλείσιμο">×</button><div class="pd">
+  <div class="view"><canvas id="prodv" tabindex="0" role="img" aria-label="Μοντέλο σε 3D"></canvas>
+    <div class="zoom"><button id="zin" aria-label="Μεγέθυνση">+</button><button id="zout" aria-label="Σμίκρυνση">−</button></div>
+    <div class="scrub"><label for="p-layer"><span data-t="inside">Κόψ’ το για να δεις μέσα</span></label><input type="range" id="p-layer" min="20" max="1000" value="1000"></div></div>
+  <form id="pform"><h2 id="p-name"></h2><p id="p-desc"></p>
+    <fieldset><legend data-t="mat">Υλικό</legend><div class="chips" id="p-mat"></div><p class="hint" id="p-mat-h"></p></fieldset>
+    <div><span class="lab" id="pc1" data-t="c1">Χρώμα</span><div class="sw" id="p-c1" role="group" aria-labelledby="pc1"></div></div>
+    <div id="p-two"><span class="lab" id="pc2" data-t="c2">Δεύτερο χρώμα</span><div class="sw" id="p-c2" role="group" aria-labelledby="pc2"></div></div>
+    <div><label for="p-size"><span data-t="size">Μέγεθος</span> <output id="p-size-o"></output></label><input type="range" id="p-size" min="50" max="200" step="5" value="100"></div>
+    <p class="facts" id="p-facts"></p>
+    <p class="buy"><strong id="p-price"></strong><button class="btn go" data-t="add">Βάλε στο καλάθι</button></p></form>
+</div><section id="p-more"></section></dialog>
+
+<dialog id="cart" class="drawer" aria-labelledby="cart-h"><button class="x" data-close aria-label="Κλείσιμο">×</button><h2 id="cart-h" data-t="cart">Καλάθι</h2><div id="cart-b"></div></dialog>
+<div id="toast" role="status"></div>
+
+<script src="libs/three.min.js"></script>
+<script src="libs/qrcode.js"></script>
+<script src="libs/gsap.min.js"></script>
+<script src="libs/ScrollTrigger.min.js"></script>
+<script src="js/text.js"></script><script src="js/data.js"></script><script src="js/catalog.js"></script><script src="js/viewer.js"></script><script src="js/files.js"></script><script src="js/workshop.js"></script><script src="js/app.js"></script>
+</body></html>
