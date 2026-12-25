@@ -114,7 +114,11 @@ gsap.registerPlugin(ScrollTrigger);ScrollTrigger.create({trigger:'#steps',start:
 let rf;new ResizeObserver(()=>{clearTimeout(rf);rf=setTimeout(()=>ScrollTrigger.refresh(),250)}).observe(document.body);
 
 /* brief */
-redraw.push(()=>$('#ideas').replaceChildren(...tr.ideas.map(t=>el('button',{type:'button',onclick:()=>{const a=$('#b-what');a.value=t+': ';a.focus()}},t))));
+// One tap opens the idea form with the choice filled in. Text the visitor typed is never replaced.
+const starts=()=>['el','en'].flatMap(l=>[...T[l].ideas,...T[l].dreams]).map(t=>t+':');
+function ask(t){const a=$('#b-what'),v=a.value.trim();if(t&&(!v||starts().includes(v)))a.value=t+': ';$('#brief').scrollIntoView();a.focus({preventScroll:true})}
+$$('[data-ask]').forEach(n=>n.onclick=e=>{e.preventDefault();ask()});
+for(const k of ['ideas','dreams'])redraw.push(()=>$('#'+k).replaceChildren(...tr[k].map(t=>el('button',{type:'button',onclick:()=>ask(t)},t))));
 $('#brief').onsubmit=e=>{e.preventDefault();const w=$('#b-what'),er=$('#b-what-e');if(w.value.trim().length<4){er.textContent=tr.whatE;w.setAttribute('aria-invalid','true');w.focus();return}er.textContent='';w.removeAttribute('aria-invalid');
   add({kind:'brief',text:w.value.trim(),note:[$('#b-size').value,$('#b-use').selectedOptions[0].textContent,$('#b-photo').files[0]?.name].filter(Boolean).join(', '),price:null});e.target.reset();store('brief',null)};
 const keep=['b-what','b-size'];const sv=store('brief');if(sv)keep.forEach(k=>$('#'+k).value=sv[k]||'');keep.forEach(k=>$('#'+k).addEventListener('input',()=>store('brief',Object.fromEntries(keep.map(k=>[k,$('#'+k).value])))));
