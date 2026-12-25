@@ -24,4 +24,3 @@
 
 ## Υποφάκελοι
 - `interactive/` – η διαδραστική έκδοση της CST (αντίγραφο του repo `cst-site-interactive`): https://oikonomouu.github.io/cst-site/interactive/
-- `3d-ninja/` – 3D Ninja, δοκιμαστικό κατάστημα 3D εκτυπώσεων, άσχετο με την CST: https://oikonomouu.github.io/cst-site/3d-ninja/
